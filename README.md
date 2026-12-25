@@ -12,7 +12,7 @@ A modern TypeScript library template with standardized build scripts and tooling
 
 - **Modern Build System**: [ts-builds](https://github.com/jordanburke/ts-builds) + [tsdown](https://tsdown.dev/) for fast bundling
 - **Testing**: [Vitest](https://vitest.dev/) with coverage reporting
-- **Code Quality**: ESLint + Prettier with automatic formatting and fixing
+- **Code Quality**: Oxlint + oxfmt with automatic formatting and fixing
 - **Functional Types**: [functype](https://github.com/jordanburke/functype) is a dependency, so the `Option`, `Either` and `List` the lint rules ask for are ready to import
 - **ESM Output**: ES module output with proper TypeScript declarations
 - **Standardized Scripts**: Consistent commands via ts-builds across all projects
@@ -45,12 +45,12 @@ Always type `pnpm run ci`. A bare `pnpm ci` is pnpm's own clean install, not thi
 
 ```bash
 # Formatting
-pnpm format        # Format code with Prettier
+pnpm format        # Format code with oxfmt
 pnpm format:check  # Check formatting without writing
 
 # Linting
-pnpm lint          # Fix ESLint issues
-pnpm lint:check    # Check ESLint issues without fixing
+pnpm lint          # Fix lint issues
+pnpm lint:check    # Check lint issues without fixing
 
 # Testing
 pnpm test          # Run tests once
@@ -89,8 +89,8 @@ dist/                 # Built output (ES module + types)
 - **Build**: [ts-builds](https://github.com/jordanburke/ts-builds) - Centralized TypeScript toolchain
 - **Bundler**: [tsdown](https://tsdown.dev/) - Fast TypeScript bundler (successor to tsup)
 - **Test**: [Vitest](https://vitest.dev/) - Fast unit test framework
-- **Lint**: [ESLint](https://eslint.org/) with the `ts-builds/eslint-functype` preset; any warning fails `lint`
-- **Format**: [Prettier](https://prettier.io/) with ESLint integration
+- **Lint**: [Oxlint](https://oxc.rs) with the `ts-builds/oxlint-functype` preset; any warning fails `lint`
+- **Format**: [oxfmt](https://oxc.rs) in the `ts-builds/oxfmt` style
 - **Package Manager**: [pnpm](https://pnpm.io/) for fast, efficient installs
 
 ## Claude Code Skill

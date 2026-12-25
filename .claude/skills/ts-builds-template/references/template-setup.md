@@ -2,7 +2,7 @@
 
 Complete guide for creating a new TypeScript library using the ts-builds-template.
 
-> For detailed tooling configuration (tsdown, Vitest, ESLint, Prettier, TypeScript), see the **ts-builds** skill.
+> For detailed tooling configuration (tsdown, Vitest, TypeScript), see the **ts-builds** skill. For Oxlint and oxfmt, which this template uses, see the [ts-builds README](https://github.com/jordanburke/ts-builds#oxlint-and-oxfmt-opt-in).
 
 ## Prerequisites
 
@@ -242,8 +242,8 @@ pnpm validate
 
 This runs:
 
-1. Format code with Prettier
-2. Lint with ESLint
+1. Format code with oxfmt
+2. Lint with Oxlint
 3. Run all tests
 4. Build for production
 
