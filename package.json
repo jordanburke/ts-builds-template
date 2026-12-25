@@ -30,6 +30,9 @@
     "dev": "ts-builds dev",
     "prepublishOnly": "pnpm run ci"
   },
+  "dependencies": {
+    "functype": "^2.6.0"
+  },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "ts-builds": "^5.0.0",
