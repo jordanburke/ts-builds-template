@@ -88,7 +88,7 @@ dist/                 # Built output (ES module + types)
 - **Build**: [ts-builds](https://github.com/jordanburke/ts-builds) - Centralized TypeScript toolchain
 - **Bundler**: [tsdown](https://tsdown.dev/) - Fast TypeScript bundler (successor to tsup)
 - **Test**: [Vitest](https://vitest.dev/) - Fast unit test framework
-- **Lint**: [ESLint](https://eslint.org/) with TypeScript support
+- **Lint**: [ESLint](https://eslint.org/) with the `ts-builds/eslint-functype` preset; any warning fails `lint`
 - **Format**: [Prettier](https://prettier.io/) with ESLint integration
 - **Package Manager**: [pnpm](https://pnpm.io/) for fast, efficient installs
 
