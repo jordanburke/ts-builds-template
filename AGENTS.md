@@ -12,6 +12,7 @@ This is a TypeScript library template designed to be cloned/forked for creating 
 
 - **Node.js**: exact version in `.nvmrc` (both workflows read it via `node-version-file`). Pin the patch, never a bare major: setup-node resolves a bare `24` to whatever the runner caches, and the bundled npm decides whether OIDC trusted publishing works (npm 11.17.0 fails with E401; 11.19.0 publishes).
 - **pnpm 12**: exact version in the `packageManager` field. Change it with `pnpm self-update <version>`, run `pnpm install`, then commit `package.json` **and** `pnpm-lock.yaml` together. pnpm 12 records its own version in the lockfile, and CI's `pnpm install --frozen-lockfile` fails with `ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE` when the lockfile lacks that record.
+- **Two TypeScripts**: `@typescript/native` is TypeScript 7.1, which provides `tsc` and gives the functype lint rules their types. Keep `typescript` on 6 beside it: ts-builds' own dependencies need it. `oxlint`, `oxlint-tsgolint` and `oxfmt` are pinned exactly.
 - **CI pnpm setup**: `pnpm/action-setup@v6.1.0`, pinned exactly. It is the first release that supports pnpm 12, and the floating `v6` tag still points at v6.0.10. Pass no `version:` input; the action reads `packageManager`.
 - **pnpm settings** live in `pnpm-workspace.yaml`; pnpm reads only auth/registry from `.npmrc`. pnpm 12 fails with `ERR_PNPM_UNRECOGNIZED_WORKSPACE_SETTINGS` on an unknown key in `pnpm-workspace.yaml` when the running pnpm satisfies the `packageManager` pin (otherwise it only warns).
 
@@ -23,11 +24,11 @@ All commands delegate to `ts-builds` for consistency across projects:
 pnpm validate        # Main command: format + lint + test + build (use before commits)
 pnpm run ci          # What CI runs: validate's steps, checking format and lint without fixing
 
-pnpm format          # Format code with Prettier
+pnpm format          # Format code with oxfmt
 pnpm format:check    # Check formatting only
 
-pnpm lint            # Fix ESLint issues
-pnpm lint:check      # Check ESLint issues only
+pnpm lint            # Fix lint issues
+pnpm lint:check      # Check lint issues only
 
 pnpm test            # Run tests once
 pnpm test:watch      # Run tests in watch mode
@@ -54,7 +55,8 @@ pnpm test -- test/specific.spec.ts          # Run specific file
 - **tsdown**: Underlying bundler configured via `ts-builds/tsdown`
 - **Configuration**: `tsdown.config.ts` imports default config from ts-builds
 - **TypeScript**: `tsconfig.json` extends `ts-builds/tsconfig`
-- **Prettier**: Uses `ts-builds/prettier` shared config
+- **Oxlint**: `oxlint.config.ts` uses the `ts-builds/oxlint-functype` preset, and `ts-builds.config.json` picks the tool
+- **oxfmt**: Uses the `ts-builds/oxfmt` style, with no config file here
 
 ### Output Format
 
@@ -92,6 +94,7 @@ pnpm test -- test/specific.spec.ts          # Run specific file
 - `test/*.spec.ts` - Test files
 - `tsdown.config.ts` - Build config (imports from ts-builds)
 - `tsconfig.json` - TypeScript config (extends ts-builds)
+- `oxlint.config.ts` - Lint config (imports from ts-builds)
 - `.nvmrc` - Exact Node.js version for local use and CI
 - `pnpm-workspace.yaml` - pnpm settings (hoisting, release-age exclusions)
 - `.github/workflows/node.js.yml` - CI: `pnpm run ci` (validate's checks, without the fixers) on pushes and PRs to `main`; a newer push to a PR cancels its older build

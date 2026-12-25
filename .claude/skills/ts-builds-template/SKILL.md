@@ -9,7 +9,7 @@ description: Guide for bootstrapping new TypeScript libraries from the ts-builds
 
 This skill helps you bootstrap new TypeScript libraries from the [ts-builds-template](https://github.com/jordanburke/ts-builds-template). It covers cloning, customizing, developing, and publishing a new library.
 
-For detailed tooling configuration (tsdown, Vitest, ESLint, Prettier, TypeScript), migration guides, and standardization of existing projects, see the **ts-builds** skill.
+For detailed tooling configuration (tsdown, Vitest, TypeScript), migration guides, and standardization of existing projects, see the **ts-builds** skill. For Oxlint and oxfmt, which this template uses, see the [ts-builds README](https://github.com/jordanburke/ts-builds#oxlint-and-oxfmt-opt-in).
 
 ## When to Use This Skill
 
@@ -86,9 +86,9 @@ All commands delegate to [ts-builds](https://github.com/jordanburke/ts-builds) f
 ```bash
 pnpm validate        # Main pre-commit command
 pnpm run ci          # What CI runs: the same checks, without fixing
-pnpm format          # Format with Prettier
+pnpm format          # Format with oxfmt
 pnpm format:check    # Check formatting only
-pnpm lint            # Fix ESLint issues
+pnpm lint            # Fix lint issues
 pnpm lint:check      # Check only
 pnpm test            # Run tests once
 pnpm test:watch      # Watch mode
